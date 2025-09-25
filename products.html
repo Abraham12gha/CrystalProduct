@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Crystal Haven</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./home.css"></head>
+<body>
+
+     <div class="navbar">
+        <div class="logo-name">
+                 <i class="fas fa-gem text-primary me-2"></i>
+                <span class="brand-text">Crystal Haven</span>
+        </div>
+        <div class="links-page">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="products.html">New Arrivals</a></li>
+                <li><a href="products.html">Product</a></li>
+                <li><a href="products.html">Special Offers</a></li>
+                <li><a href="about.html">About Us</a></li>
+            </ul>
+        </div>
+        <div class="menu-lnk">
+            <ul>
+               <li><a href="#" onclick="openSideBar()">Menu<i class="fa-solid fa-bars"  id="side-open"></i></a></li>
+
+            </ul>
+        </div>
+    </div>
+<div class="side-bar-nav" id="sidebar-nav"> 
+  <div class="sidebar-navi">
+    
+    <div class="sidebar-top">
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input 
+          type="search" 
+          id="searchInput" 
+          placeholder="Search crystals..." 
+          oninput="showSuggestions(this.value)" />
+      </div>
+      <div class="closed-sidebar" id="closed-sidebar" onclick="closeSideBar()">
+        <i class="fa-solid fa-xmark"></i>
+      </div>
+    </div>
+
+
+    <div class="suggestions-box" id="suggestions"></div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-menu">
+      <a href="home.html"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="products.html"><i class="fa-solid fa-gem"></i> Shop Crystals</a>
+      <a href="products.html"><i class="fa-solid fa-spa"></i> Healing</a>
+      <a href="products.html"><i class="fa-solid fa-star"></i> Special Offers</a>
+      <a href="about.html"><i class="fa-solid fa-circle-info"></i> About Us</a>
+      <a href="index.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+      
+    </nav>
+
+  </div>
+</div>
+
+
+
+<div id="loader">
+    <img src="crystal-loader.png" alt="Loading...">
+    <p>Loading...</p>
+  </div>
+
+
+
+
+
+
+
+<div class="special-button-nav">
+    <div class="navbar-nav ms-auto">
+        <a class="nav-link position-relative" href="#" onclick="toggleWishlist()">
+            <i class="fas fa-heart"></i>
+            <span class="badge" id="wishlistCount">0</span>
+        </a>
+        <a class="nav-link position-relative" href="#" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="badge" id="cartCount">0</span>
+        </a>
+        <a class="nav-link" href="#" onclick="toggleCompare()">
+            <i class="fas fa-balance-scale"></i>
+            <span class="badge" id="compareCount">0</span>
+        </a>
+    </div>
+</div>
+
+
+<div class="modal fade" id="compareModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content glass-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title">Compare Products</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="compareItems"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content glass-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title">Shopping Cart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cartItems">
+                    </div>
+                    <div class="cart-total mt-3">
+                        <h5>Total: $<span id="cartTotal">0.00</span></h5>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary glass-button" data-bs-dismiss="modal">Continue Shopping</button>
+                    <button type="button" class="btn btn-primary glass-button">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <section class="page-header">
+        <div class="container">
+            <div class="header-content">
+                <h1>Our Crystal Collection</h1>
+                <p>Discover the perfect crystals for your spiritual journey and healing needs</p>
+                <div class="breadcrumb">
+                    <a href="home.html">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Products</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="products-section">
+        <div class="container">
+            <div class="products-grid" id="productsContainer">
+                <div class="row mt-5" id="productsGrid"></div>
+            </div>
+            
+        </div>
+    </section>
+
+    <div class="wishlist-overlay" id="wishlistOverlay"></div>
+    <div class="modal fade" id="wishlistModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content glass-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title">Wishlist</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="wishlistItems"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-gem"></i>
+                        <span>Crystal Haven</span>
+                    </div>
+                    <p>Your trusted source for authentic crystals and spiritual healing stones. Discover the power of nature's gems.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">Healing Crystals</a></li>
+                        <li><a href="#">Chakra Stones</a></li>
+                        <li><a href="#">Raw Crystals</a></li>
+                        <li><a href="#">Tumbled Stones</a></li>
+                        <li><a href="#">Crystal Jewelry</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Care Instructions</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for crystal insights and exclusive offers</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 Crystal Haven. All rights reserved.</p>
+                    <div class="footer-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="main.js"></script>
+    <script src="products.js"></script>
+     <script src="cart.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

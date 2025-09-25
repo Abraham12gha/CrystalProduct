@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Crystal Product Auth</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />    <link rel="stylesheet" href="login-form.css">
+  </head>
+  <body>
+    <main>
+      <div class="switcher" aria-label="Toggle authentication mode">
+        <button class="active" data-mode="login">Log In</button>
+        <button data-mode="signup">Sign Up</button>
+      </div>
+
+      <section class="panel active" id="login-panel" aria-labelledby="login-heading">
+        <div class="headline">
+          <span>Crystal Product</span>
+          <h1 id="login-heading">Welcome back, let's polish your day.</h1>
+        </div>
+
+        <div class="cta-ribbon">
+          <i class="fa-solid fa-gem" aria-hidden="true"></i>
+          <p>
+            Join a community of creators refining their craft with crystal clarity.
+          </p>
+        </div>
+
+       <form aria-label="Log in form" onsubmit="return loginInvalidError(event)">
+          <div class="field">
+            <label for="login-email">Email</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              <input
+                id="login-email"
+                type="email"
+                name="email"
+                autocapitalize="off"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock" aria-hidden="true"></i>
+              <input
+                id="login-password"
+                type="password"
+                name="password"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+                <div class="error-message" id="error-message">
+                  invalid email or password
+              </div>
+                <div class="empty-message" id="empty-message">
+                  
+              </div>
+
+              
+          </div>
+
+
+          
+<div id="loader">
+    <img src="crystal-loader.png" alt="Loading...">
+    <p>Loading...</p>
+  </div>
+
+
+          <div class="actions">
+            <button type="submit"  class="submit-btn" id="submit-login" onclick="loginInvalidError()">Log In</button>
+            <a href="#" class="link-btn">
+              <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+              Forgot password?
+            </a>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" id="signup-panel" aria-labelledby="signup-heading">
+        <div class="headline">
+          <span>New to Crystal?</span>
+          <h1 id="signup-heading">Create your lens &amp; start crafting clarity.</h1>
+        </div>
+
+        <div class="cta-ribbon">
+        <i class="fa-solid fa-gem" aria-hidden="true"></i>
+          <p>
+            Join a community of creators refining their craft with crystal clarity.
+          </p>
+        </div>
+
+        <form id="signup-form" aria-label="Sign up form" onsubmit="return signupUser(event)">
+          <div class="field">
+            <label for="signup-name">Full Name</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-user" aria-hidden="true"></i>
+              <input
+                id="signup-name"
+                type="text"
+                name="name"
+                autocomplete="name"
+                placeholder="Alex Morgan"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="signup-email">Email</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              <input
+                id="signup-email"
+                type="email"
+                name="email"
+                autocapitalize="off"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+              />
+
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="signup-password">Password</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-shield" aria-hidden="true"></i>
+              <input
+                id="signup-password"
+                type="password"
+                name="password"
+                autocomplete="new-password"
+                placeholder="Create a strong password"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="submit-btn secondary" aria-label="Sign up form">Join Crystal</button>
+            <button type="button" class="link-btn" data-mode="login">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              Back to login
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="deck active" id="deck-panel">
+        <div class="glow-blob" aria-hidden="true"></div>
+
+        <div class="deck-content">
+          <span class="deck-tag">Crystal Clarity</span>
+          <h2>Authentic insights handcrafted for mindful makers.</h2>
+          <p>
+            Balance intentional strategy with serene simplicity. Crystal Product keeps your workflow
+            bright, focused, and beautifully aligned.
+          </p>
+        </div>
+
+        <div class="avatars" aria-label="Trusted by our community">
+          <div class="avatar-stack">
+            <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=120&q=80" alt="Crystal member Alice" />
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=120&q=80" alt="Crystal member Raul" />
+            <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=120&q=80" alt="Crystal member Priya" />
+          </div>
+          <p><strong>15k+</strong> vision-driven creators refining their products.</p>
+        </div>
+      </aside>
+    </main>
+  <script src="./login-form.js"></script>
+  </body>
+</html>

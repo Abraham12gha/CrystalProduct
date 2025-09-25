@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crystal Haven - Healing, Anti stress, feel you good</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" type="image/x-icon" href="logo.png"> 
+</head>
+<body>
+
+<div class="main-container" id="main-content">
+
+
+    <div class="navbar">
+        <div class="logo-name">
+                 <i class="fas fa-gem text-primary me-2"></i>
+                <span class="brand-text">Crystal Haven</span>
+        </div>
+        <div class="links-page">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="login-form.html">New Arrivals</a></li>
+                <li><a href="login-form.html">Product</a></li>
+                <li><a href="login-form.html">Special Offers</a></li>
+                <li><a href="login-form.html">About Us</a></li>
+            </ul>
+        </div>
+        <div class="menu-lnk">
+            <ul>
+               <li><a href="#" onclick="openSideBar()">Menu<i class="fa-solid fa-bars"  id="side-open"></i></a></li>
+
+            </ul>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="container-structure">
+        <div class="hero-container">
+            <div class="hero">
+                <div class="hero-content right">
+                    <h1>Healing Crystals</h1>
+                    <p>Discover the natural power of crystals to balance energy and bring peace.</p>
+                    <a href="login-form.html">Shop Now</a>
+                </div>
+            </div>
+
+            <div class="hero2">
+                <div class="hero-content left">
+                    <h1>Anti-Stress Collection</h1>
+                    <p>Relax and reduce stress with our carefully curated crystal sets.</p>
+                    <a href="login-form.html">Explore More</a>
+                </div>
+            </div>
+
+            <div class="hero3">
+                <div class="hero-content right">
+                    <h1>Feel Good Vibes</h1>
+                    <p>Boost positivity and elevate your spirit with our vibrant crystals.</p>
+                    <a href="login-form.html">Browse Collection</a>
+                </div>
+            </div>
+
+            <div class="hero4">
+                <div class="hero-content left">
+                    <h1>Special Offers</h1>
+                    <p>Exclusive discounts on healing crystals – limited time only!</p>
+                    <a href="login-form.html">Grab Offer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+<div class="hero-nav-image">
+<div class="hero-nav-image">
+    <div class="dots" data-text="Healing Crystal"></div>
+    <div class="dots" data-text="Anti Stress"></div>
+    <div class="dots" data-text="Feel Good"></div>
+    <div class="dots" data-text="Special Offers"></div>
+</div>
+</div>
+    
+</div>
+
+
+
+<div class="side-bar-nav" id="sidebar-nav"> 
+  <div class="sidebar-navi">
+    
+
+    <div class="sidebar-top">
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input 
+          type="search" 
+          id="searchInput" 
+          placeholder="Search crystals..." 
+          oninput="showSuggestions(this.value)" />
+      </div>
+      <div class="closed-sidebar" id="closed-sidebar" onclick="closeSideBar()">
+        <i class="fa-solid fa-xmark"></i>
+      </div>
+    </div>
+
+    <div class="suggestions-box" id="suggestions"></div>
+
+    <nav class="sidebar-menu">
+      <a href="#"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="login-form.html"><i class="fa-solid fa-gem"></i> Shop Crystals</a>
+      <a href="login-form.html"><i class="fa-solid fa-spa"></i> Healing</a>
+      <a href="login-form.html"><i class="fa-solid fa-star"></i> Special Offers</a>
+      <a href="login-form.html"><i class="fa-solid fa-circle-info"></i> About Us</a>
+      <a href="login-form.html"><i class="fa-solid fa-envelope"></i> Contact</a>
+      <a href="login-form.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+    </nav>
+  </div>
+</div>
+
+
+
+
+</body>
+<script src="script.js"></script>
+</html>

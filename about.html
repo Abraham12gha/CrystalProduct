@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Crystal Haven</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css"></head>
+<body>
+    <div class="navbar">
+        <div class="logo-name">
+                 <i class="fas fa-gem text-primary me-2"></i>
+                <span class="brand-text">Crystal Haven</span>
+        </div>
+        <div class="links-page">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="products.html">New Arrivals</a></li>
+                <li><a href="products.html">Product</a></li>
+                <li><a href="products.html">Special Offers</a></li>
+                <li><a href="about.html">About Us</a></li>
+
+            </ul>
+        </div>
+        <div class="menu-lnk">
+            <ul>
+               <li><a href="#" onclick="openSideBar()">Menu<i class="fa-solid fa-bars"  id="side-open"></i></a></li>
+
+            </ul>
+        </div>
+    </div>
+
+
+<div id="loader">
+    <img src="crystal-loader.png" alt="Loading...">
+    <p>Loading...</p>
+  </div>
+
+
+
+
+<div class="side-bar-nav" id="sidebar-nav"> 
+  <div class="sidebar-navi">
+    
+
+    <div class="sidebar-top">
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input 
+          type="search" 
+          id="searchInput" 
+          placeholder="Search crystals..." 
+          oninput="showSuggestions(this.value)" />
+      </div>
+      <div class="closed-sidebar" id="closed-sidebar" onclick="closeSideBar()">
+        <i class="fa-solid fa-xmark"></i>
+      </div>
+    </div>
+
+    <div class="suggestions-box" id="suggestions"></div>
+
+    <nav class="sidebar-menu">
+    <a href="home.html"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="products.html"><i class="fa-solid fa-gem"></i> Shop Crystals</a>
+      <a href="products.html"><i class="fa-solid fa-spa"></i> Healing</a>
+      <a href="products.html"><i class="fa-solid fa-star"></i> Special Offers</a>
+      <a href="about.html"><i class="fa-solid fa-circle-info"></i> About Us</a>
+      <a href="index.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+      
+      
+    </nav>
+
+  </div>
+</div>
+
+
+
+
+
+
+
+
+<div class="special-button-nav">
+    <div class="navbar-nav ms-auto">
+        <a class="nav-link position-relative" href="#" onclick="toggleWishlist()">
+            <i class="fas fa-heart"></i>
+            <span class="badge" id="wishlistCount">0</span>
+        </a>
+        <a class="nav-link position-relative" href="#" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="badge" id="cartCount">0</span>
+        </a>
+        <a class="nav-link" href="#" onclick="toggleCompare()">
+            <i class="fas fa-balance-scale"></i>
+            <span class="badge" id="compareCount">0</span>
+        </a>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <section class="page-header">
+        <div class="container">
+            <div class="header-content">
+                <h1>About Crystal Haven</h1>
+                <p>Discover our story, mission, and passion for bringing you the finest crystals from around the world</p>
+                <div class="breadcrumb">
+                    <a href="home.html">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>About</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-story">
+        <div class="container">
+            <div class="story-content">
+                <div class="story-text">
+                    <h2>Our Journey Began with Wonder</h2>
+                    <p>Crystal Haven was born from a deep fascination with the natural world and its hidden treasures. Founded in 2018 by crystal enthusiast Sarah Mitchell, our journey started with a simple mission: to share the transformative power of crystals with seekers around the globe.</p>
+                    
+                    <p>What began as a small collection of personally sourced stones has grown into a curated sanctuary of the world's most beautiful and powerful crystals. Each piece in our collection is hand-selected for its quality, authenticity, and energetic properties.</p>
+                    
+                    <div class="story-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">10,000+</div>
+                            <div class="stat-label">Happy Customers</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Crystal Varieties</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">25+</div>
+                            <div class="stat-label">Countries Sourced</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">6</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="story-image">
+                    <img src="about-us -history.jpg" alt="Crystal Collection">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="mission-section">
+        <div class="container">
+            <div class="mission-content">
+                <h2>Our Mission & Values</h2>
+                <div class="mission-grid">
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Authentic Healing</h3>
+                        <p>We believe in the genuine power of crystals to promote healing, balance, and spiritual growth. Every stone is carefully selected for its authentic properties.</p>
+                    </div>
+                    
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>Ethical Sourcing</h3>
+                        <p>Our crystals are ethically sourced from trusted suppliers who respect both the earth and the communities where these treasures are found.</p>
+                    </div>
+                    
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Community First</h3>
+                        <p>We're more than a store – we're a community of crystal lovers sharing knowledge, experiences, and the journey of spiritual discovery.</p>
+                    </div>
+                    
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Quality Promise</h3>
+                        <p>Each crystal undergoes rigorous quality checks to ensure you receive only the finest specimens with optimal energetic properties.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Our Crystal Experts</h2>
+                <p>Our passionate team of crystal enthusiasts and experts are here to guide your journey</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="Sarah Mitchell.png" alt="Sarah Mitchell">
+                    </div>
+                    <div class="member-info">
+                        <h3>Sarah Mitchell</h3>
+                        <p class="member-role">Founder & Crystal Healer</p>
+                        <p class="member-bio">Certified crystal healer with over 10 years of experience. Sarah's passion for crystals began during her travels through the Himalayas.</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="Marcus-Chen.jfif" alt="Marcus Chen">
+                    </div>
+                    <div class="member-info">
+                        <h3>Marcus Chen</h3>
+                        <p class="member-role">Head Gemologist</p>
+                        <p class="member-bio">Graduate gemologist with expertise in crystal identification and quality assessment. Marcus ensures every stone meets our high standards.</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="Luna Rodriguez.jfif" alt="Luna Rodriguez">
+                    </div>
+                    <div class="member-info">
+                        <h3>Luna Rodriguez</h3>
+                        <p class="member-role">Spiritual Advisor</p>
+                        <p class="member-bio">Intuitive healer and meditation teacher who helps customers find the perfect crystals for their spiritual journey and healing needs.</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Crystal Journey</h2>
+                <p>From source to your sanctuary - discover how we bring you the world's finest crystals</p>
+            </div>
+            
+            <div class="process-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Ethical Sourcing</h3>
+                        <p>We work directly with trusted miners and suppliers around the world, ensuring fair trade practices and sustainable extraction methods.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Quality Inspection</h3>
+                        <p>Each crystal undergoes thorough examination by our gemologists to verify authenticity, quality, and energetic properties.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Energetic Cleansing</h3>
+                        <p>All crystals are cleansed and charged using traditional methods including moonlight, sage, and sound healing before reaching you.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Loving Packaging</h3>
+                        <p>Your crystals are carefully packaged with intention and love, including care instructions and information about their properties.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Customers Say</h2>
+                <p>Real experiences from our crystal community</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"The quality of crystals from Crystal Haven is absolutely incredible. Each piece feels so powerful and authentic. My meditation practice has been transformed!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="Sarah-Mitchell.jpg" alt="Emma Thompson">
+                        <div class="author-info">
+                            <h4>Emma Thompson</h4>
+                            <span>Yoga Instructor</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"I've been collecting crystals for years, and Crystal Haven has the most beautiful selection I've ever seen. The customer service is exceptional too!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="/placeholder.svg?height=60&width=60" alt="David Kim">
+                        <div class="author-info">
+                            <h4>David Kim</h4>
+                            <span>Crystal Collector</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"The team at Crystal Haven helped me find the perfect stones for my healing practice. Their knowledge and guidance made all the difference."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="/placeholder.svg?height=60&width=60" alt="Maria Santos">
+                        <div class="author-info">
+                            <h4>Maria Santos</h4>
+                            <span>Reiki Master</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-gem"></i>
+                        <span>Crystal Haven</span>
+                    </div>
+                    <p>Your trusted source for authentic crystals and spiritual healing stones. Discover the power of nature's gems.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">Healing Crystals</a></li>
+                        <li><a href="#">Chakra Stones</a></li>
+                        <li><a href="#">Raw Crystals</a></li>
+                        <li><a href="#">Tumbled Stones</a></li>
+                        <li><a href="#">Crystal Jewelry</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Care Instructions</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for crystal insights and exclusive offers</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 Crystal Haven. All rights reserved.</p>
+                    <div class="footer-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
